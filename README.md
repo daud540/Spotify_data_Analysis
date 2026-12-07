@@ -61,25 +61,26 @@ After the data is inserted, various SQL queries can be written to explore and an
 ## 13 Practice Questions
 
 1. **Retrieve the names of all tracks that have more than 1 billion streams.**
-'''sql
+---sql
 Select * from spotify
 where stream > 1000000000;
-'''
+---
 
 
 
 
 2. **List all albums along with their respective artists.**
-'''sql
+```sql
 Select 
   DISTINCT album,artist
 from spotify
 order by 1
-'''
+```
+
 
 
 3. **Get the total number of comments for tracks where `licensed = TRUE`.**
-'''sql
+```sql
 Select * from spotify 
 where licensed = 'true'
 
@@ -88,19 +89,17 @@ Select
       SUM(comments) as total_comments
 from spotify 
 where licensed = 'true'
-'''
+```
 
 
 4. **Find all tracks that belong to the album type `single`.**
-'''sql
+```sql
 Select * from spotify 
 where album_type = 'single'
-'''
-
-
+```
 
 5. **Count the total number of tracks by each artist.**
-'''sql
+```sql
 
 Select 
      artist,
@@ -108,22 +107,23 @@ Select
 from spotify
 group by 1
 order by 2
-'''
+```
+
 
 
 6. **Calculate the average danceability of tracks in each album.**
-'''sql
+```sql
 Select  
      album,
 	 avg(danceability) as avg_danceability
 from spotify
 group by 1
 order by 2
-'''
+```
 
 
 7. **Find the top 5 tracks with the highest energy values.**
-'''sql
+```sql
 
 Select 
      track,
@@ -132,13 +132,10 @@ from spotify
 group by 1
 order by 2 desc 
 limit 5
-'''
-
-
-
+```
 
 8. **List all tracks along with their views and likes where `official_video = TRUE`.**
-'''sql
+```sql
 Select 
      track,
 	 sum(views) as total_views,
@@ -148,13 +145,10 @@ where official_video = 'true'
 group by 1
 order by 2 desc
 limit 5
-'''
-
-
-
+```
 
 9. **For each album, calculate the total views of all associated tracks.**
-'''sql
+```sql
 SELECT 
       album,
 	  track,
@@ -163,13 +157,11 @@ from spotify
 group by 1,2
 order by 3 desc
 
-'''
-
-
+```
 
 
 10.**Retrieve the track names that have been streamed on Spotify more than YouTube.**
-'''sql
+```sql
 SELECT * from 
 (SELECT 
        track,
@@ -182,14 +174,11 @@ where
     streamed_on_Spotify > streamed_on_youtube
 	and
 	streamed_on_youtube <> 0
-'''
-
-
-
+```
 
 
 11.** Find the top 3 most-viewed tracks for each artist using window functions.**
-'''sql
+```sql
 WITH ranking_artist
 AS
 (SELECT
@@ -203,28 +192,23 @@ order by 1,3 desc
 )
 select * from ranking_artist
 where rank <= 3
-'''
-
-
+```
 
 
 
 
 12. **Write a query to find tracks where the liveness score is above the average.**
-'''sql
+```sql
 Select 
      track,
 	 artist,
 	 liveness
 from spotify
 where liveness > (select avg(liveness) from spotify)
-'''
-
-
-
+```
 
 13. **Use a `WITH` clause to calculate the difference between the highest and lowest energy values for tracks in each album.**
-'''sql
+```sql
 with cte as (
     select
         album,
@@ -239,10 +223,6 @@ select
     high_energy - low_energy as energy_diff
 from cte
 order by 2 desc;
-'''
-
-
-
-
+```
 
 
